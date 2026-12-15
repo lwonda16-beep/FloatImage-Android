@@ -61,6 +61,7 @@ class FloatService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == "STOP") { stopSelf(); return START_NOT_STICKY }
         startForeground(NOTIFICATION_ID, buildNotification())
         val path = intent?.getStringExtra(EXTRA_PATH)
         if (path != null && File(path).exists()) showFloating(path, intent.getFloatExtra(EXTRA_ALPHA, 1f))
@@ -167,7 +168,6 @@ class FloatService : Service() {
             ))
             .build()
 
-    override fun onStartCommandCompat() {}
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
